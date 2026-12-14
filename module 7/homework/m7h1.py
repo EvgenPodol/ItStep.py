@@ -76,3 +76,19 @@
 # 1. показати меню
 # 2. замовити каву
 # 3. вихід
+
+
+def menu():
+    menus = {"Еспресо": 60, "Американо": 75, "Капучино": 90, "Латте": 100}
+    width = 36
+    print("=" * width)
+    print(f"{'МЕНЮ КОФЕЙНИ':^{width}}")  #:^ - виравнює по центру
+    print("=" * width)
+
+    for dish, price in menus.items():
+        print(f"{dish:.<26}{price:.>6} грн")
+
+    print("=" * width)
+
+
+menu()
