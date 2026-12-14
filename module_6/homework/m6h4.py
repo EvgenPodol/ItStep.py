@@ -53,9 +53,12 @@ answers = [
 counts = [0] * len(answers)
 
 while True:
+    # отримання даних
     choice = input("Введіть варіант відповіді (або END для завершення): ")
+    # перевірка чи кінець
     if choice == "END":
         break
+    # обробка відповіді
     if choice in answers:
         idx = answers.index(choice)
         counts[idx] += 1
