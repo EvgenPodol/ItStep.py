@@ -77,18 +77,68 @@
 # 2. замовити каву
 # 3. вихід
 
+COFFEES = {
+    "Еспресо": 60,
+    "Американо": 75,
+    "Капучино": 90,
+    "Латте": 100,
+}
 
-def menu():
-    menus = {"Еспресо": 60, "Американо": 75, "Капучино": 90, "Латте": 100}
+# Всі мої def:
+
+
+def calculate_order(cups, coffe_name):
+    return COFFEES[coffe_name] * cups
+
+
+def menu_program():
+    menus = ["1. показати меню", "2. замовити каву", "3. вихід"]
+    width = 36
+    print("=" * width)
+    print(f"{'МЕНЮ ПРОГРАМИ':^{width}}")
+    print("=" * width)
+
+    for item in menus:
+        print(f"{item:<26}")
+    print("=" * width)
+
+
+def menu_coffe():
     width = 36
     print("=" * width)
     print(f"{'МЕНЮ КОФЕЙНИ':^{width}}")  #:^ - виравнює по центру
     print("=" * width)
 
-    for dish, price in menus.items():
+    for dish, price in COFFEES.items():
         print(f"{dish:.<26}{price:.>6} грн")
-
     print("=" * width)
 
 
-menu()
+# Починається код
+
+
+while True:
+    menu_program()
+    choice = input("Введіть варіант:")
+
+    if choice == "1":
+        menu_coffe()
+    elif choice == "2":
+        menu_coffe()
+        coffe_name = input("введіть яке бажаєте кофе: ")
+        if coffe_name in COFFEES:
+            cups = int(input("Введіть кількість чашок: "))
+            total = calculate_order(cups, coffe_name)
+            print(f"Вартість замовлення: {total} грн")
+        else:
+            print("Бро! такого немає!")
+            continue
+
+        print()
+
+    elif choice == "3":
+        print("До побачення!")
+        break
+
+    else:
+        print("введено бог зна шо!")
